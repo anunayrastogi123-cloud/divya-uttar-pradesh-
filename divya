@@ -1,0 +1,285 @@
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import { Helmet } from "react-helmet";
+
+// Simple, single-file React app scaffold for 'Divya Uttar Yatra'
+// Tailwind classes assumed available. This file is a blueprint + production-ready starter.
+
+const CityPage = ({ city, heroText, packages, faq }) => {
+  const url = `https://yourdomain.com/${city.slug}`;
+  const title = `${city.name} Tour Packages – ${city.heroTitle}`;
+  const description = `${city.metaDesc}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "Divya Uttar Yatra",
+    "url": "https://yourdomain.com",
+    "sameAs": [],
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": `${url}/book{?date}`
+    },
+    "areaServed": city.name,
+    "description": description
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={url} />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
+
+      <header className="bg-white shadow">
+        <div className="max-w-5xl mx-auto px-4 py-6 flex justify-between items-center">
+          <Link to="/" className="text-2xl font-semibold">Divya Uttar Yatra</Link>
+          <a href="https://wa.me/91YOURNUMBER" className="px-4 py-2 rounded-md border">WhatsApp</a>
+        </div>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-4 py-10">
+        <section className="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h1 className="text-3xl font-bold mb-4">{city.heroTitle}</h1>
+            <p className="mb-6">{city.intro}</p>
+            <ul className="space-y-3 mb-6">
+              {packages.map((p, i) => (
+                <li key={i} className="p-4 border rounded-md bg-white">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <h3 className="font-semibold">{p.name}</h3>
+                      <p className="text-sm">{p.desc}</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-bold">₹{p.price}</div>
+                      <a href={`https://wa.me/91YOURNUMBER?text=I%20want%20to%20book%20${encodeURIComponent(p.name)}%20for%20${city.name}`} className="mt-2 inline-block px-3 py-1 border rounded">Book on WhatsApp</a>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="bg-white p-4 rounded shadow">
+              <h4 className="font-semibold mb-2">Frequently Asked Questions</h4>
+              {faq.map((q, i) => (
+                <details key={i} className="mb-2">
+                  <summary className="cursor-pointer">{q.q}</summary>
+                  <p className="pl-4 mt-2">{q.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <img alt={`${city.name} hero`} src={city.heroImg || "/images/placeholder.jpg"} className="w-full rounded shadow" />
+            <div className="mt-4 bg-white p-4 rounded shadow">
+              <h4 className="font-semibold">Quick Details</h4>
+              <ul className="text-sm mt-2 space-y-1">
+                <li>Best Time: {city.bestTime}</li>
+                <li>Top Attractions: {city.attractions.join(", ")}</li>
+                <li>Pickup Points: {city.pickups.join(" / ")}</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-10 bg-white p-6 rounded shadow">
+          <h3 className="font-semibold mb-3">Local Tips for {city.name}</h3>
+          <ul className="list-disc pl-5 space-y-2 text-sm">
+            <li>Arrive early for main temple darshan to avoid queues.</li>
+            <li>Book boat rides and pandit services through us for guaranteed slots.</li>
+            <li>Carry a copy of ID for hotel check-ins; we help with fast check-in at partner hotels.</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer className="bg-white mt-12 py-6">
+        <div className="max-w-5xl mx-auto px-4 text-sm text-gray-600">© {new Date().getFullYear()} Divya Uttar Yatra • Reach us on WhatsApp</div>
+      </footer>
+    </div>
+  );
+};
+
+const Home = ({ cities }) => (
+  <div className="min-h-screen bg-gradient-to-b from-yellow-50 to-white">
+    <Helmet>
+      <title>Divya Uttar Yatra — 4 Sacred Cities of Uttar Pradesh</title>
+      <meta name="description" content="Book premium pilgrimage packages across Varanasi, Prayagraj, Ayodhya, and Lucknow. Local guides, pandits, hotels, and pickup included." />
+      <link rel="canonical" href="https://yourdomain.com/" />
+      <script type="application/ld+json">{JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "TouristInformationCenter",
+        "name": "Divya Uttar Yatra",
+        "description": "Pilgrimage packages for Varanasi, Ayodhya, Prayagraj, and Lucknow",
+        "url": "https://yourdomain.com"
+      })}</script>
+    </Helmet>
+
+    <header className="py-8">
+      <div className="max-w-5xl mx-auto px-4 flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-bold">Divya Uttar Yatra</h1>
+          <p className="text-sm text-gray-600">Explore Varanasi • Prayagraj • Ayodhya • Lucknow — Book in 60 seconds</p>
+        </div>
+        <a href="https://wa.me/91YOURNUMBER" className="px-4 py-2 border rounded">WhatsApp</a>
+      </div>
+    </header>
+
+    <main className="max-w-5xl mx-auto px-4">
+      <section className="grid md:grid-cols-2 gap-6 items-center bg-white p-6 rounded shadow">
+        <div>
+          <h2 className="text-xl font-semibold mb-2">Curated Pilgrimage Packages</h2>
+          <p className="text-sm mb-4">Single booking handles hotels, drivers, pandits, and local guides — with 24/7 WhatsApp support.</p>
+          <Link to="/packages" className="inline-block px-4 py-2 border rounded">View Packages</Link>
+        </div>
+        <div>
+          <img alt="pilgrimage" src="/images/home-hero.jpg" className="rounded" />
+        </div>
+      </section>
+
+      <section className="mt-8 grid md:grid-cols-4 gap-4">
+        {cities.map((c) => (
+          <Link key={c.slug} to={`/${c.slug}`} className="bg-white p-4 rounded shadow">
+            <img alt={c.name} src={c.thumb || '/images/thumb.jpg'} className="w-full h-28 object-cover rounded mb-2" />
+            <h4 className="font-semibold">{c.name}</h4>
+            <p className="text-sm text-gray-600">{c.cardDesc}</p>
+          </Link>
+        ))}
+      </section>
+
+      <section className="mt-8 bg-white p-6 rounded shadow">
+        <h3 className="font-semibold mb-3">Latest Guides</h3>
+        <ul className="space-y-2 text-sm">
+          <li><a href="/blog/best-time-to-visit-varanasi" className="underline">Best time to visit Varanasi & how to plan Ganga Aarti</a></li>
+          <li><a href="/blog/ayodhya-visit-guide" className="underline">Ayodhya darshan guide: timing, rituals, and what to expect</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer className="py-8 text-sm text-center text-gray-600">© {new Date().getFullYear()} Divya Uttar Yatra</footer>
+  </div>
+);
+
+const App = () => {
+  // City content crafted for SEO. Replace images and final text before launch.
+  const cities = [
+    {
+      slug: "varanasi-yatra",
+      name: "Varanasi",
+      heroTitle: "Varanasi Tour Packages — Kashi Vishwanath & Ganga Aarti",
+      heroImg: "/images/varanasi.jpg",
+      heroText: "Experience the Ganga Aarti and Kashi Darshan",
+      intro: "Book trusted Varanasi tour packages: Ganga boat ride, Kashi Vishwanath darshan, and local guide. Pickup from Varanasi Junction or Lal Bahadur Shastri Airport.",
+      metaDesc: "Book Varanasi darshan packages with Divya Uttar Yatra. Ganga Aarti, Kashi Vishwanath, hotel & pickup included.",
+      bestTime: "Oct–Mar",
+      attractions: ["Kashi Vishwanath", "Ganga Aarti", "Sarnath"],
+      pickups: ["Varanasi Junction", "LBS Airport"],
+      thumb: "/images/varanasi-thumb.jpg",
+      cardDesc: "Kashi darshan, boat rides & hotels",
+      packages: [
+        { name: "Kashi Sunrise Package", price: 2999, desc: "Boat ride + Kashi Vishwanath darshan" },
+        { name: "Varanasi 2-day Comfort", price: 5999, desc: "Hotel + guided tour + pickup" }
+      ],
+      faq: [
+        { q: "How to reach Kashi Vishwanath?", a: "We arrange pickup from stations & airports with local drivers." },
+        { q: "Are boat rides included?", a: "Yes — in selected packages we include pre-booked boat rides." }
+      ]
+    },
+    {
+      slug: "ayodhya-yatra",
+      name: "Ayodhya",
+      heroTitle: "Ayodhya Tour Packages — Ram Janmabhoomi Darshan",
+      heroImg: "/images/ayodhya.jpg",
+      intro: "Secure Ayodhya darshan and stay near the Ram Mandir. We arrange priests, puja samagri, and fast darshan planning.",
+      metaDesc: "Book Ayodhya Ram Mandir darshan packages with Divya Uttar Yatra. Pickup, hotels & pandit services included.",
+      bestTime: "Oct–Mar",
+      attractions: ["Ram Janmabhoomi", "Hanuman Garhi", "Kanak Bhavan"],
+      pickups: ["Ayodhya Cantt", "Faizabad Junction"],
+      thumb: "/images/ayodhya-thumb.jpg",
+      cardDesc: "Ram Mandir darshan & puja packages",
+      packages: [
+        { name: "Ayodhya Darshan One-Day", price: 2499, desc: "Ram Mandir darshan + local tour" },
+        { name: "Ayodhya Comfort Stay", price: 4999, desc: "Hotel + guided darshan" }
+      ],
+      faq: [
+        { q: "Do you arrange priests for puja?", a: "Yes — experienced local pandits are available on request." }
+      ]
+    },
+    {
+      slug: "prayagraj-yatra",
+      name: "Prayagraj",
+      heroTitle: "Prayagraj Tour Packages — Triveni Sangam & Kumbh Highlights",
+      heroImg: "/images/prayagraj.jpg",
+      intro: "Triveni Sangam yatra packages with Ganga snan guidance, boat rides and priest-led rituals.",
+      metaDesc: "Book Prayagraj Sangam yatra packages. Pickup, boat rides, and priest services included.",
+      bestTime: "Oct–Mar",
+      attractions: ["Triveni Sangam", "Allahabad Fort"],
+      pickups: ["Prayagraj Junction"],
+      thumb: "/images/prayagraj-thumb.jpg",
+      cardDesc: "Sangam yatra & rituals",
+      packages: [
+        { name: "Sangam Pilgrimage Day", price: 1999, desc: "Sangam snan + puja" }
+      ],
+      faq: [
+        { q: "Is Sangam snan safe?", a: "We guide you to safe bathing ghats and provide support during the ritual." }
+      ]
+    },
+    {
+      slug: "lucknow-tour",
+      name: "Lucknow",
+      heroTitle: "Lucknow Heritage Tours — Bara Imambara & Local Cuisine",
+      heroImg: "/images/lucknow.jpg",
+      intro: "Heritage walks, Awadhi cuisine experiences, and guided Bara Imambara visits with local historians.",
+      metaDesc: "Book Lucknow heritage walks and food tours with Divya Uttar Yatra.",
+      bestTime: "Oct–Mar",
+      attractions: ["Bara Imambara", "Rumi Darwaza", "Tunday Kababi"],
+      pickups: ["Lucknow Junction", "Chaudhary Charan Singh Airport"],
+      thumb: "/images/lucknow-thumb.jpg",
+      cardDesc: "Heritage and food tours",
+      packages: [
+        { name: "Lucknow Day Tour", price: 1499, desc: "Heritage walk + lunch" }
+      ],
+      faq: [
+        { q: "Do you arrange food experiences?", a: "Yes — curated Awadhi meals and street-food-safe guides are available." }
+      ]
+    }
+  ];
+
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home cities={cities} />} />
+        {cities.map((c) => (
+          <Route key={c.slug} path={`/${c.slug}`} element={<CityPage city={c} packages={c.packages} faq={c.faq} />} />
+        ))}
+        <Route path="*" element={<div className="p-8">Page not found. <Link to="/">Go home</Link></div>} />
+      </Routes>
+    </Router>
+  );
+};
+
+export default App;
+
+/*
+
+SEO Launch & Growth Checklist (add to repo README):
+
+1) Domain: choose a short domain with keywords. Use HTTPS.
+2) Hosting: use fast VPS or Netlify/Vercel for React apps.
+3) Replace YOURNUMBER in WhatsApp links with your UPI phone.
+4) Add Google Analytics + Search Console + Sitemap.xml
+5) Create 4 Google Business Profiles and link each to its city page
+6) Create local citations: Justdial, Sulekha, TripAdvisor, Google Maps, IndiaMart
+7) Build 10-15 content blog posts (city-specific long-form articles, 1200+ words each).
+8) Build backlinks: guest posts, local hotels, travel blogs.
+9) Collect reviews per city GMB and showcase them on pages.
+10) Add schema for FAQPage, TourPackage, and LocalBusiness in JSON-LD for each city page.
+11) Run local Google Ads + Facebook ads for first 3 months targeting city keywords.
+
+Deployment Tips:
+- Use prerendering or server-side rendering (Next.js) for best SEO. This React SPA is a starter; migrate to Next.js for best indexing.
+- Use image compression and CDN.
+
+*/
